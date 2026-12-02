@@ -1,0 +1,28 @@
+{
+  "name": "mineral-digital-twin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "选矿厂闭路磨矿分级工段三维数字孪生监控系统 V1.0（演示原型）",
+  "workspaces": [
+    "packages/sim",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace @mdt/web",
+    "build": "npm run build --workspace @mdt/web",
+    "preview": "npm run preview --workspace @mdt/web",
+    "test": "npm run test --workspace @mdt/sim",
+    "typecheck": "npm run typecheck --workspace @mdt/sim && npm run typecheck --workspace @mdt/web",
+    "test:e2e": "playwright test",
+    "test:e2e:prod": "npm run build && cross-env E2E_PREVIEW=1 playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "cross-env": "^10.1.0",
+    "typescript": "~6.0.3"
+  }
+}
